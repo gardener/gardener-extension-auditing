@@ -5,6 +5,8 @@ on:
       - main
       - 'release-v*'
 
+permissions: {}
+
 jobs:
   build:
     uses: ./.github/workflows/build.yaml
@@ -13,7 +15,6 @@ jobs:
     secrets: inherit
     permissions:
       contents: read
-      packages: write
       id-token: write
 
   component-descriptor:

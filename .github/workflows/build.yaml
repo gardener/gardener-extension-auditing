@@ -11,6 +11,8 @@ on:
           the mode to use. either `snapshot` or `release`. Will affect effective version, as well
           as target-oci-registry.
 
+permissions: {}
+
 jobs:
   prepare:
     uses: gardener/cc-utils/.github/workflows/prepare.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
@@ -62,7 +64,6 @@ jobs:
       - sast-lint
     permissions:
       contents: read
-      packages: write
       id-token: write
     secrets: inherit
     uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
@@ -91,7 +92,6 @@ jobs:
       - oci-images
     permissions:
       contents: read
-      packages: write
       id-token: write
     uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
     strategy:
