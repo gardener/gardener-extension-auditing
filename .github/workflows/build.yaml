@@ -11,6 +11,8 @@ on:
           the mode to use. either `snapshot` or `release`. Will affect effective version, as well
           as target-oci-registry.
 
+permissions: {}
+
 jobs:
   prepare:
     uses: gardener/cc-utils/.github/workflows/prepare.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
@@ -83,6 +85,7 @@ jobs:
       oci-repository: ${{ matrix.args.oci-repository }}
       oci-platforms: linux/amd64,linux/arm64
       extra-tags: latest
+      push: ${{ github.event_name != 'pull_request' && 'if-possible' || 'never' }}
 
   helmcharts:
     name: Build Helmcharts
@@ -127,3 +130,4 @@ jobs:
       oci-registry: ${{ needs.prepare.outputs.oci-registry }}
       oci-repository: ${{ matrix.args.oci-repository }}
       ocm-mappings: ${{ toJSON(matrix.args.ocm-mappings) }}
+      push: ${{ github.event_name != 'pull_request' && 'if-possible' || 'never' }}
