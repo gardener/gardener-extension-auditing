@@ -11,7 +11,7 @@ jobs:
     name: Run make tidy
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -41,7 +41,7 @@ jobs:
           echo "Nothing to commit, working tree clean."
           echo "unchanged=true" >> "${GITHUB_OUTPUT}"
         fi
-    - uses: gardener/cc-utils/.github/actions/github-auth@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
+    - uses: gardener/cc-utils/.github/actions/github-auth@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
       if: ${{ steps.make-tidy.outputs.unchanged != 'true' }}
       id: fed-token
       with:
@@ -49,10 +49,10 @@ jobs:
         repositories: |
           ${{ github.event.repository.name }}
         permissions: |
-          contents: write
+          contents: read
     - name: Commit changes
       if: ${{ steps.make-tidy.outputs.unchanged != 'true' }}
-      uses: gardener/cc-utils/.github/actions/signed-commit@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
+      uses: gardener/cc-utils/.github/actions/signed-commit@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
       with:
         token: ${{ steps.fed-token.outputs.token }}
         branch: ${{ github.ref_name }}
