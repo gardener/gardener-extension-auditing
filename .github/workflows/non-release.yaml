@@ -4,6 +4,9 @@ on:
     branches:
       - main
       - 'release-v*'
+  pull_request:
+
+permissions: {}
 
 jobs:
   build:
@@ -23,3 +26,5 @@ jobs:
     permissions:
       id-token: write
       contents: write
+    with:
+      validate-access: ${{ github.event_name != 'pull_request' && 'auto' || 'skip' }}

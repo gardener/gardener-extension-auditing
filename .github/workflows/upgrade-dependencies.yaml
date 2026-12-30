@@ -4,6 +4,8 @@ on:
     - cron: '*/10 * * * *'
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   upgrade-pullrequests:
     uses: gardener/cc-utils/.github/workflows/upgrade-dependencies.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
